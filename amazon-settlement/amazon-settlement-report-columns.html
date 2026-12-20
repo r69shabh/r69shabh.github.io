@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon Settlement Report Flat File V2: Columns Explained</title><meta name="description" content="What the columns in Amazon’s Flat File V2 settlement report mean: settlement-id, total-amount, transaction-type, amount-type, amount-description, posted-date and more.">
+<link rel="canonical" href="https://r69shabh.github.io/amazon-settlement/amazon-settlement-report-columns.html"><meta property="og:type" content="article"><meta property="og:title" content="Amazon Settlement Report Flat File V2: Columns Explained"><meta property="og:description" content="What the columns in Amazon’s Flat File V2 settlement report mean: settlement-id, total-amount, transaction-type, amount-type, amount-description, posted-date and more."><meta property="og:url" content="https://r69shabh.github.io/amazon-settlement/amazon-settlement-report-columns.html">
+<link rel="stylesheet" href="style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Amazon settlement report (Flat File V2) columns explained", "description": "What the columns in Amazon’s Flat File V2 settlement report mean: settlement-id, total-amount, transaction-type, amount-type, amount-description, posted-date and more.", "mainEntityOfPage": "https://r69shabh.github.io/amazon-settlement/amazon-settlement-report-columns.html", "inLanguage": "en"}</script></head>
+<body><header><a href="./"><strong>Settlement Studio guides</strong></a><a href="https://amazon-settlement-converter.onrender.com/">Open the converter</a></header>
+<main><h1>Amazon settlement report (Flat File V2) columns explained</h1>
+<p>The Flat File V2 settlement report is a tab-delimited text file. The first data row summarises the settlement; every following row is one amount. The columns that matter for bookkeeping are below.</p><p><a class="btn" href="https://amazon-settlement-converter.onrender.com/">Preview your settlement report free</a></p>
+<table class="k"><caption>Key columns</caption><thead><tr><th>Column</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>settlement-id</code></td><td>Amazon’s identifier for the settlement. Use it as the journal reference.</td></tr>
+<tr><td><code>settlement-start-date</code>, <code>settlement-end-date</code></td><td>The period covered. Filled only on the summary row.</td></tr>
+<tr><td><code>deposit-date</code></td><td>When Amazon initiated the payout.</td></tr>
+<tr><td><code>total-amount</code></td><td>The net payout. All amount rows should add up to it.</td></tr>
+<tr><td><code>currency</code></td><td>The settlement currency.</td></tr>
+<tr><td><code>transaction-type</code></td><td>The kind of event, such as Order, Refund, ServiceFee, Adjustment or Reserve.</td></tr>
+<tr><td><code>order-id</code>, <code>sku</code>, <code>quantity-purchased</code></td><td>Which order and product a row belongs to, where applicable.</td></tr>
+<tr><td><code>marketplace-name</code></td><td>The marketplace, for example Amazon.com.</td></tr>
+<tr><td><code>amount-type</code></td><td>The broad class of amount, such as ItemPrice, ItemFees, ItemWithheldTax or Promotion.</td></tr>
+<tr><td><code>amount-description</code></td><td>The specific item, such as Principal, Tax, Shipping, Commission or FBAPerUnitFulfillmentFee.</td></tr>
+<tr><td><code>amount</code></td><td>The signed amount. Money to you is positive; fees and refunds are negative.</td></tr>
+<tr><td><code>posted-date</code></td><td>The date Amazon posted the amount. Used to <a href="amazon-settlement-month-end.html">split a settlement at month end</a>.</td></tr></tbody></table>
+<h2>Reading the rows</h2><table class="k"><caption>Example rows from an invented settlement</caption><thead><tr><th>transaction-type</th><th>amount-type</th><th>amount-description</th><th>amount</th></tr></thead><tbody>
+<tr><td>Order</td><td>ItemPrice</td><td>Principal</td><td>2000.00</td></tr><tr><td>Order</td><td>ItemPrice</td><td>Tax</td><td>160.00</td></tr><tr><td>Order</td><td>ItemWithheldTax</td><td>MarketplaceFacilitatorTax-Principal</td><td>-160.00</td></tr><tr><td>Order</td><td>ItemFees</td><td>Commission</td><td>-300.00</td></tr><tr><td>Refund</td><td>ItemPrice</td><td>Principal</td><td>-100.00</td></tr><tr><td>ServiceFee</td><td>other-transaction</td><td>StorageFee</td><td>-32.00</td></tr></tbody></table>
+<p>Here the tax Amazon collected and the tax it withheld to remit as marketplace facilitator cancel out, which is why neither reaches your payout. Amazon adds new descriptions over time, so treat any row you do not recognise as something to review, not something to drop.</p>
+<p>Next: turn these rows into a journal in <a href="amazon-settlement-report-to-quickbooks.html">QuickBooks Online</a> or <a href="amazon-settlement-report-to-xero.html">Xero</a>.</p>
+<p class="note">This is general bookkeeping information with an invented example, not accounting or tax advice. Account names, tax treatment and import options depend on your business, country and software edition; confirm them with your accountant. Settlement Studio is not affiliated with Amazon, Intuit or Xero.</p></main>
+<footer><a href="./">All Amazon settlement guides</a> · <a href="../">More free tools</a></footer></body></html>
