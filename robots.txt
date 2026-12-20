@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://r69shabh.github.io/sitemap.xml
+Sitemap: https://r69shabh.github.io/photoid/sitemap.xml
+Sitemap: https://r69shabh.github.io/billkit/sitemap.xml
